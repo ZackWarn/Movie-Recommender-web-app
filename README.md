@@ -38,7 +38,7 @@ The interface includes an accessible search form, eight-card recommendation grid
 ```mermaid
 flowchart LR
     A[User] --> B[Next.js UI]
-    B --> C[/api/recommendations/query]
+    B --> C[Next.js API recommendation route]
     C --> D[Flask API]
     D --> E{Engine initialized?}
     E -->|No| F[Create recommendation engine]
@@ -70,12 +70,12 @@ The frontend and backend are separated:
 ```mermaid
 flowchart TD
     A[User enters title or description] --> B[React validates and submits search]
-    B --> C[Next.js POST /api/recommendations/query]
+    B --> C["Next.js POST /api/recommendations/query"]
     C --> D[Next.js API route forwards request to Flask]
     D --> E[Flask validates query and top_k]
     E --> F[Lazy recommendation engine initializes]
     F --> G[Load movie_embeddings.pkl metadata]
-    G --> H[Send query to Hugging Face Space /embed]
+    G --> H["Send query to Hugging Face Space /embed"]
     H --> I[Receive MiniLM embedding]
     I --> J[Transform 384D embedding with saved PCA]
     J --> K[Cosine similarity against stored movie vectors]
@@ -603,15 +603,6 @@ The query vector and stored movie vectors must use the same dimensionality. If t
 - Recommendation query output does not include a `similarity_score`; only ranked movie metadata is returned by `recommend_by_query`.
 - `movies_dataset/`, environment files, caches, and build artifacts should not contain secrets.
 - Optional IMDb code is separate from the main recommendation path and should not be assumed active unless explicitly initialized and configured.
-
-## Contributing
-
-1. Fork the repository.
-2. Create a focused feature branch.
-3. Keep frontend and Flask API changes synchronized.
-4. Add or update tests for ranking, API validation, and data changes.
-5. Run the frontend build and relevant Python tests.
-6. Open a pull request with screenshots or API examples when behavior changes.
 
 ## License
 
